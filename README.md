@@ -37,7 +37,7 @@ Nós criamos rodando através do WampServer
         consultar.html        o cliente entra com CPF e telefone e vê as reservas dele
         login-admin.html      login do administrador
         admin.html            lista de todas as reservas
-        visual-novo.css       o visual do site
+        style.css       o visual do site
         js/                   os scripts de cada página
     banco.sql             cria o banco, as tabelas e alguns dados de exemplo
     testes-api.sh         testes com curl
