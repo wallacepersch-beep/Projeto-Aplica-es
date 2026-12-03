@@ -4,31 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Restaurante Salto Ventoso</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>Restaurante Salto Ventoso</h1>
-    </header>
-    <nav aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="reserva.html">Reserva</a>
-        <a href="consultar.html">Minhas reservas</a>
-        <a href="login-admin.html">Lista de reservas</a>
-    </nav>
-    <main>
 
-        <section class="card">
-            <h2>Bem-vindo!</h2>
-            <p>Piloto.</p>
-            <a class="link-button" href="reserva.html">Fazer uma reserva</a>
-            <a class="link-button" href="consultar.html">Consultar minhas reservas</a>
+    <link rel="stylesheet" href="visual-novo.css">
+</head>
+<body class="home-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-name">Salto Ventoso</span>
+                <span class="brand-tagline">Restaurante</span>
+            </a>
+
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="reserva.html">Reserva</a>
+                <a href="consultar.html">Minhas reservas</a>
+                <a href="login-admin.html">Lista de reservas</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menu</span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo">
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="kicker light">Bem-vindo!</p>
+                <h1>Salto <em>Ventoso</em></h1>
+                <div class="hero-bottom">
+                    <p>Piloto.</p>
+                    <a class="arrow-link" href="reserva.html">
+                        Fazer uma reserva <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
         </section>
 
+        <section class="section reservation">
+            <div class="container">
+                <p class="kicker centered">Reservas</p>
+                <h2>Reserve a sua <em>mesa</em></h2>
+                <a class="button button-accent" href="reserva.html">Fazer uma reserva</a>
+                <a class="button button-secondary" href="consultar.html">Consultar minhas reservas</a>
+            </div>
+        </section>
     </main>
-    <footer>Av. bem te ver, 1969 - Cs. postal 1253 - Bairro tal do tal - Não-Me-Toque - RS - CEP 21553</footer>
 
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">Salto Ventoso</p>
+                    <p>Restaurante</p>
+                </div>
+                <div>
+                    <p class="footer-label">Endereço</p>
+                    <p>Av. bem te ver, 1969<br>Cs. postal 1253<br>Bairro tal do tal<br>Não-Me-Toque - RS<br>CEP 21553</p>
+                </div>
+                <div>
+                    <p class="footer-label">Navegue</p>
+                    <p>
+                        <a href="cardapio.html">Cardápio</a><br>
+                        <a href="sobre.html">Sobre nós</a><br>
+                        <a href="reserva.html">Reserva</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Restaurante Salto Ventoso</span>
+            </div>
+        </div>
+    </footer>
+
+    
 </body>
 </html>

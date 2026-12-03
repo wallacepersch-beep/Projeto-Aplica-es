@@ -3,31 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Área administrativa</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Área administrativa | Restaurante Salto Ventoso</title>
+
+    <link rel="stylesheet" href="visual-novo.css">
 </head>
 <body data-profile="admin">
-    <header>
-        <h1>Restaurante Salto Ventoso</h1>
-    </header>
-    <nav aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="reserva.html">Reserva</a>
-        <a href="consultar.html">Minhas reservas</a>
-        <a href="login-admin.html">Lista de reservas</a>
-    </nav>
-    <main>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-        <section class="card">
-            <h2>Área administrativa</h2>
-            <p>O administrador pode consultar, editar e cancelar qualquer reserva.</p>
-            <button type="button" class="secundario" id="sairAdmin">Sair da área administrativa</button>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-name">Salto Ventoso</span>
+                <span class="brand-tagline">Restaurante</span>
+            </a>
+
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="reserva.html">Reserva</a>
+                <a href="consultar.html">Minhas reservas</a>
+                <a href="login-admin.html" aria-current="page">Lista de reservas</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menu</span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="admin-main" id="conteudo">
+        <section class="container page-intro">
+            <div>
+                <p class="kicker">Área administrativa</p>
+                <h1>Gerencie as <em>reservas</em></h1>
+            </div>
+            <button type="button" class="button button-secondary secundario" id="sairAdmin">Sair da área administrativa</button>
         </section>
 
-        <section class="card">
-            <h2>Reservas cadastradas</h2>
+        <section class="container content-section">
+            <p class="pequeno-texto">O administrador pode consultar, editar e cancelar qualquer reserva.</p>
+
+            <h2 class="panel-title">Reservas cadastradas</h2>
+            <p class="pequeno-texto">A lista é carregada pela API usando o token da sessão.</p>
             <div id="mensagemReservas" class="mensagem" role="status" hidden></div>
             <div class="table-wrap">
                 <table>
@@ -35,31 +56,71 @@
                         <tr><th>ID</th><th>Cliente</th><th>Telefone</th><th>Data</th><th>Mesa</th><th>Ações</th></tr>
                     </thead>
                     <tbody id="corpoReservas">
-                        <tr><td colspan="6">Carregando...</td></tr>
+                        <tr><td colspan="6" class="table-state">Carregando...</td></tr>
                     </tbody>
                 </table>
             </div>
-        </section>
-        <section class="card" id="painelEdicao" hidden>
-            <h2>Editar reserva</h2>
-            <form id="formEditarReserva">
-                <label for="nomeEdicao">Nome</label>
-                <input id="nomeEdicao" maxlength="70" required>
-                <label for="telefoneEdicao">Telefone</label>
-                <input id="telefoneEdicao" inputmode="tel" required>
-                <label for="dataEdicao">Data</label>
-                <input id="dataEdicao" type="date" required>
-                <label for="mesaEdicao">Mesa</label>
-                <select id="mesaEdicao"><option value="">Sem preferência de mesa</option></select>
-                <button type="submit">Salvar alteração</button>
-                <button type="button" class="secundario" id="cancelarEdicao">Fechar sem salvar</button>
-            </form>
-        </section>
 
+            <section class="list-block" id="painelEdicao" hidden>
+                <h2 class="panel-title">Editar reserva</h2>
+                <div class="dish-form">
+                    <form id="formEditarReserva">
+                        <div class="field">
+                            <label for="nomeEdicao">Nome</label>
+                            <input id="nomeEdicao" maxlength="70" required>
+                        </div>
+                        <div class="field">
+                            <label for="telefoneEdicao">Telefone</label>
+                            <input id="telefoneEdicao" inputmode="tel" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="dataEdicao">Data</label>
+                                <input id="dataEdicao" type="date" required>
+                            </div>
+                            <div class="field">
+                                <label for="mesaEdicao">Mesa</label>
+                                <select id="mesaEdicao"><option value="">Sem preferência de mesa</option></select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="button button-secondary secundario" id="cancelarEdicao">Fechar sem salvar</button>
+                            <button type="submit" class="button button-accent">Salvar alteração</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </section>
     </main>
-     <footer>Av. bem te ver, 1969 - Cs. postal 1253 - Bairro tal do tal - Não-Me-Toque - RS - CEP 21553</footer>
 
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">Salto Ventoso</p>
+                    <p>Restaurante</p>
+                </div>
+                <div>
+                    <p class="footer-label">Endereço</p>
+                    <p>Av. bem te ver, 1969<br>Cs. postal 1253<br>Bairro tal do tal<br>Não-Me-Toque - RS<br>CEP 21553</p>
+                </div>
+                <div>
+                    <p class="footer-label">Navegue</p>
+                    <p>
+                        <a href="cardapio.html">Cardápio</a><br>
+                        <a href="sobre.html">Sobre nós</a><br>
+                        <a href="reserva.html">Reserva</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Restaurante Salto Ventoso</span>
+            </div>
+        </div>
+    </footer>
+
+    
     <script src="js/api.js"></script>
-<script src="js/gerenciar-reservas.js"></script>
+    <script src="js/gerenciar-reservas.js"></script>
 </body>
 </html>

@@ -3,23 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Restaurante Salto Ventoso</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sobre nós - Restaurante Salto Ventoso</title>
+
+    <link rel="stylesheet" href="visual-novo.css">
 </head>
 <body>
-    <header>
-        <h1>Restaurante Salto Ventoso</h1>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-name">Salto Ventoso</span>
+                <span class="brand-tagline">Restaurante</span>
+            </a>
+
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="sobre.html" aria-current="page">Sobre nós</a>
+                <a href="reserva.html">Reserva</a>
+                <a href="consultar.html">Minhas reservas</a>
+                <a href="login-admin.html">Lista de reservas</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menu</span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
-    <nav aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="reserva.html">Reserva</a>
-        <a href="consultar.html">Minhas reservas</a>
-        <a href="login-admin.html">Lista de reservas</a>
-    </nav>
 
-    <footer>Av. bem te ver, 1969 - Cs. postal 1253 - Bairro tal do tal - Não-Me-Toque - RS - CEP 21553</footer>
+    <main class="admin-main" id="conteudo">
+        <section class="container page-intro">
+            <div>
+                <p class="kicker">Sobre nós</p>
+                <h1>Nossa <em>história</em></h1>
+            </div>
+        </section>
 
+        <section class="container content-section">
+            <div class="story">
+                <div>
+                    <p class="kicker">Quem somos</p>
+                    <h2>Sabor de <em>casa</em></h2>
+                    <div class="two-columns">
+                        <p>Escrever.</p>
+                        <p>Escrever</p>
+                    </div>
+                    <a class="text-link" href="reserva.html">Fazer uma reserva</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">Salto Ventoso</p>
+                    <p>Restaurante</p>
+                </div>
+                <div>
+                    <p class="footer-label">Endereço</p>
+                    <p>Av. bem te ver, 1969<br>Cs. postal 1253<br>Bairro tal do tal<br>Não-Me-Toque - RS<br>CEP 21553</p>
+                </div>
+                <div>
+                    <p class="footer-label">Navegue</p>
+                    <p>
+                        <a href="cardapio.html">Cardápio</a><br>
+                        <a href="sobre.html">Sobre nós</a><br>
+                        <a href="reserva.html">Reserva</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Restaurante Salto Ventoso</span>
+            </div>
+        </div>
+    </footer>
+
+    
 </body>
 </html>

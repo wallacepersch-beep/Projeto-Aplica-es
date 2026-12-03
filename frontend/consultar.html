@@ -4,78 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Minhas reservas | Restaurante Salto Ventoso</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="visual-novo.css">
 </head>
 <body data-profile="cliente">
-    <header>
-        <h1>Restaurante Salto Ventoso</h1>
-        <p>Reservas simples, sem complicação.</p>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-name">Salto Ventoso</span>
+                <span class="brand-tagline">Restaurante</span>
+            </a>
+
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="reserva.html">Reserva</a>
+                <a href="consultar.html" aria-current="page">Minhas reservas</a>
+                <a href="login-admin.html">Lista de reservas</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menu</span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
-    <nav aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="reserva.html">Reserva</a>
-        <a href="consultar.html">Minhas reservas</a>
-        <a href="login-admin.html">Lista de reservas</a>
-    </nav>
-    <main>
 
-        <section class="card">
-            <h2>Consultar minhas reservas</h2>
-            <p>Informe o CPF e o telefone usados no cadastro. A API retorna um token para consultar suas reservas.</p>
-            <div id="mensagemLoginCliente" class="mensagem" role="status" hidden></div>
-            <form id="formLoginCliente">
-                <label for="cpfCliente">CPF (11 números)</label>
-                <input id="cpfCliente" name="cpf" inputmode="numeric" maxlength="14" required>
-                <label for="telefoneCliente">Telefone com DDD</label>
-                <input id="telefoneCliente" name="telefone" inputmode="tel" required>
-                <button type="submit">Consultar reservas</button>
-            </form>
-            <section id="painelCliente" hidden>
-                <p>Você está autenticado como cliente. A lista mostra somente as suas reservas.</p>
-                <button type="button" class="secundario" id="sairCliente">Sair da consulta</button>
-            </section>
-        </section>
-
-        <div id="painelListaCliente" hidden>
-        <section class="card">
-            <h2>Reservas cadastradas</h2>
-            <p class="pequeno-texto">A lista é carregada pela API usando o token da sessão.</p>
-            <div id="mensagemReservas" class="mensagem" role="status" hidden></div>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr><th>ID</th><th>Cliente</th><th>Telefone</th><th>Data</th><th>Mesa</th><th>Ações</th></tr>
-                    </thead>
-                    <tbody id="corpoReservas">
-                        <tr><td colspan="6">Carregando...</td></tr>
-                    </tbody>
-                </table>
+    <main class="admin-main" id="conteudo">
+        <section class="container page-intro">
+            <div>
+                <p class="kicker">Minhas reservas</p>
+                <h1>Consulte a sua <em>reserva</em></h1>
             </div>
         </section>
-        <section class="card" id="painelEdicao" hidden>
-            <h2>Editar reserva</h2>
-            <form id="formEditarReserva">
-                <label for="nomeEdicao">Nome</label>
-                <input id="nomeEdicao" maxlength="70" required>
-                <label for="telefoneEdicao">Telefone</label>
-                <input id="telefoneEdicao" inputmode="tel" required>
-                <label for="dataEdicao">Data</label>
-                <input id="dataEdicao" type="date" required>
-                <label for="mesaEdicao">Mesa</label>
-                <select id="mesaEdicao"><option value="">Sem preferência de mesa</option></select>
-                <button type="submit">Salvar alteração</button>
-                <button type="button" class="secundario" id="cancelarEdicao">Fechar sem salvar</button>
-            </form>
+
+        <section class="container content-section">
+            <div class="form-layout">
+                <div class="form-aside">
+                    <span>01</span>
+                    <h2>Consultar minhas reservas</h2>
+                    <p>Informe o CPF e o telefone usados no cadastro. A API retorna um token para consultar suas reservas.</p>
+                </div>
+
+                <div class="dish-form">
+                    <div id="mensagemLoginCliente" class="mensagem" role="status" hidden></div>
+
+                    <form id="formLoginCliente">
+                        <div class="field">
+                            <label for="cpfCliente">CPF (11 números)</label>
+                            <input id="cpfCliente" name="cpf" inputmode="numeric" maxlength="14" required>
+                        </div>
+                        <div class="field">
+                            <label for="telefoneCliente">Telefone com DDD</label>
+                            <input id="telefoneCliente" name="telefone" inputmode="tel" required>
+                        </div>
+                        <div class="form-actions">
+                            <button class="button button-accent" type="submit">Consultar reservas</button>
+                        </div>
+                    </form>
+
+                    <section id="painelCliente" hidden>
+                        <p class="pequeno-texto">Você está autenticado como cliente. A lista mostra somente as suas reservas.</p>
+                        <button type="button" class="button button-secondary secundario" id="sairCliente">Sair da consulta</button>
+                    </section>
+                </div>
+            </div>
+
+            <div id="painelListaCliente" hidden>
+                <section class="list-block">
+                    <h2 class="panel-title">Reservas cadastradas</h2>
+                    <p class="pequeno-texto">A lista é carregada pela API usando o token da sessão.</p>
+                    <div id="mensagemReservas" class="mensagem" role="status" hidden></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Cliente</th><th>Telefone</th><th>Data</th><th>Mesa</th><th>Ações</th></tr>
+                            </thead>
+                            <tbody id="corpoReservas">
+                                <tr><td colspan="6" class="table-state">Carregando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="list-block" id="painelEdicao" hidden>
+                    <h2 class="panel-title">Editar reserva</h2>
+                    <div class="dish-form">
+                        <form id="formEditarReserva">
+                            <div class="field">
+                                <label for="nomeEdicao">Nome</label>
+                                <input id="nomeEdicao" maxlength="70" required>
+                            </div>
+                            <div class="field">
+                                <label for="telefoneEdicao">Telefone</label>
+                                <input id="telefoneEdicao" inputmode="tel" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="dataEdicao">Data</label>
+                                    <input id="dataEdicao" type="date" required>
+                                </div>
+                                <div class="field">
+                                    <label for="mesaEdicao">Mesa</label>
+                                    <select id="mesaEdicao"><option value="">Sem preferência de mesa</option></select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="button button-secondary secundario" id="cancelarEdicao">Fechar sem salvar</button>
+                                <button type="submit" class="button button-accent">Salvar alteração</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
         </section>
-        </div>
-
     </main>
-     <footer>Av. bem te ver, 1969 - Cs. postal 1253 - Bairro tal do tal - Não-Me-Toque - RS - CEP 21553</footer>
 
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">Salto Ventoso</p>
+                    <p>Restaurante</p>
+                </div>
+                <div>
+                    <p class="footer-label">Endereço</p>
+                    <p>Av. bem te ver, 1969<br>Cs. postal 1253<br>Bairro tal do tal<br>Não-Me-Toque - RS<br>CEP 21553</p>
+                </div>
+                <div>
+                    <p class="footer-label">Navegue</p>
+                    <p>
+                        <a href="cardapio.html">Cardápio</a><br>
+                        <a href="sobre.html">Sobre nós</a><br>
+                        <a href="reserva.html">Reserva</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Restaurante Salto Ventoso</span>
+            </div>
+        </div>
+    </footer>
+
+    
     <script src="js/api.js"></script>
-<script src="js/consultar.js"></script>
-<script src="js/gerenciar-reservas.js"></script>
+    <script src="js/consultar.js"></script>
+    <script src="js/gerenciar-reservas.js"></script>
 </body>
 </html>

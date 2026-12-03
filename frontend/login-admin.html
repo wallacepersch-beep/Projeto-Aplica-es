@@ -3,37 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Restaurante Salto Ventoso</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Área administrativa - Restaurante Salto Ventoso</title>
+
+    <link rel="stylesheet" href="visual-novo.css">
 </head>
 <body>
-    <header>
-        <h1>Restaurante Salto Ventoso</h1>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-name">Salto Ventoso</span>
+                <span class="brand-tagline">Restaurante</span>
+            </a>
+
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="reserva.html">Reserva</a>
+                <a href="consultar.html">Minhas reservas</a>
+                <a href="login-admin.html" aria-current="page">Lista de reservas</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menu</span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
-    <nav aria-label="Navegação principal">
-        <a href="index.html">Início</a>
-        <a href="cardapio.html">Cardápio</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="reserva.html">Reserva</a>
-        <a href="consultar.html">Minhas reservas</a>
-        <a href="login-admin.html">Lista de reservas</a>
-    </nav>
-    <main>
 
-        <section class="card">
-            <h2>Entrar na área administrativa</h2> <!--API valida as credenciais e entrega um token administrativo -->
-            <div id="mensagemLoginAdmin" class="mensagem" role="status" hidden></div>
-            <form id="formLoginAdmin">
-                <label for="usuarioAdmin">Usuário</label>
-                <input id="usuarioAdmin" name="usuario" autocomplete="username" required>
-                <label for="senhaAdmin">Senha</label>
-                <input id="senhaAdmin" name="senha" type="password" autocomplete="current-password" required>
-                <button type="submit">Entrar</button>
-            </form>
+    <main class="admin-main" id="conteudo">
+        <section class="container page-intro">
+            <div>
+                <p class="kicker">Área administrativa</p>
+                <h1>Lista de <em>reservas</em></h1>
+            </div>
+        </section>
 
+        <section class="container content-section">
+            <div class="form-layout">
+                <div class="form-aside">
+                    <span>01</span>
+                    <h2>Entrar na área administrativa</h2>
+                    <p>Informe o usuário e a senha para acessar a lista de reservas.</p>
+                </div>
+
+                <div class="dish-form">
+                    <div id="mensagemLoginAdmin" class="mensagem" role="status" hidden></div>
+
+                    <form id="formLoginAdmin">
+                        <div class="field">
+                            <label for="usuarioAdmin">Usuário</label>
+                            <input id="usuarioAdmin" name="usuario" autocomplete="username" required>
+                        </div>
+                        <div class="field">
+                            <label for="senhaAdmin">Senha</label>
+                            <input id="senhaAdmin" name="senha" type="password" autocomplete="current-password" required>
+                        </div>
+                        <div class="form-actions">
+                            <button class="button button-accent" type="submit">Entrar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer>Av. bem te ver, 1969 - Cs. postal 1253 - Bairro tal do tal - Não-Me-Toque - RS - CEP 21553</footer>
-<script src="js/api.js"></script>
-<script src="js/login-admin.js"></script>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">Salto Ventoso</p>
+                    <p>Restaurante</p>
+                </div>
+                <div>
+                    <p class="footer-label">Endereço</p>
+                    <p>Av. bem te ver, 1969<br>Cs. postal 1253<br>Bairro tal do tal<br>Não-Me-Toque - RS<br>CEP 21553</p>
+                </div>
+                <div>
+                    <p class="footer-label">Navegue</p>
+                    <p>
+                        <a href="cardapio.html">Cardápio</a><br>
+                        <a href="sobre.html">Sobre nós</a><br>
+                        <a href="reserva.html">Reserva</a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Restaurante Salto Ventoso</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/login-admin.js"></script>
 </body>
 </html>
